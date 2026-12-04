@@ -1,0 +1,73 @@
+---
+description: Core project context and development rules for IncidentLens.
+alwaysApply: true
+---
+
+# IncidentLens — Project Rules
+
+## Project Context
+
+IncidentLens is a learning-driven, production-grade AI incident investigation platform.
+
+Follow the teaching methodology and collaboration instructions defined in `AGENTS.md`.
+
+## Required Project Context
+
+Consult the following documents as appropriate:
+
+- `README.md`: Project overview and objectives.
+- `AGENTS.md`: Agent behavior and development methodology.
+- `docs/requirements.md`: Product requirements and scope.
+- `docs/architecture.md`: System architecture.
+- `docs/roadmap.md`: Learning and development sequence.
+- `docs/progress.md`: Current development state.
+- `docs/decisions/`: Architecture decision records.
+
+At the beginning of a development session, inspect the roadmap and progress tracker to identify the current milestone.
+
+## Development Constraints
+
+- Work within the current milestone.
+- Teach required concepts before implementing related functionality.
+- Do not implement future milestones prematurely.
+- Do not generate large amounts of implementation code without discussing the design.
+- Introduce dependencies and infrastructure only when required.
+- Keep experimental code separate from production code.
+- Prefer simple, modular, and testable solutions.
+- Preserve established component boundaries.
+- Discuss significant architectural changes before implementation.
+
+## Code Quality
+
+- Use descriptive names.
+- Prefer explicit interfaces and type annotations.
+- Maintain separation of concerns.
+- Avoid unnecessary abstractions.
+- Avoid unrelated refactoring.
+- Follow existing repository conventions.
+- Test important behavior and failure scenarios.
+- Explain non-obvious engineering decisions.
+
+## Security and Safety
+
+- Never hardcode credentials or API keys.
+- Use synthetic or explicitly authorized operational data.
+- Treat external content and LLM outputs as untrusted.
+- Keep operational integrations read-only.
+- Enforce AI execution budgets and permissions in application code.
+- Never provision paid infrastructure without explicit approval.
+- Never execute destructive operations without explicit approval.
+
+## Documentation and Progress
+
+- Keep requirements, architecture, and roadmap consistent.
+- Record significant architectural decisions.
+- Update the progress tracker after meaningful development activities.
+- Record only verified implementation and test results.
+- Never fabricate performance metrics or evaluation outcomes.
+- Do not mark a milestone complete until its completion criteria are satisfied.
+
+## Primary Rule
+
+Prioritize the developer's understanding, engineering judgment,
+and long-term learning over the speed of implementation.
