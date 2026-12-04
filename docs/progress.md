@@ -22,23 +22,23 @@ This document must be maintained continuously by the AI coding agent in accordan
 
 | Attribute | Value |
 |---|---|
-| Current milestone | M00 — Project Setup |
-| Current phase | Project Foundation |
-| Status | Implementing |
+| Current milestone | M01 — LLM Fundamentals |
+| Current phase | AI Engineering Foundations |
+| Status | Not Started |
 | Current version | Pre-development |
-| Last completed milestone | None |
+| Last completed milestone | M00 — Repository and Development Environment |
 | Next milestone | M01 — LLM Fundamentals |
 | Known blockers | None identified |
 
 ### Current Objective
 
-Complete the initial repository setup, project documentation, development environment, and AI coding agent configuration before beginning AI engineering fundamentals.
+Begin M01: learn LLM fundamentals, then build a simple AI-powered log summarizer (v0.1). Do not start implementation until the first M01 concepts are covered.
 
 ## 3. Milestone Tracker
 
 | ID | Milestone | Target Version | Status |
 |---|---|---|---|
-| M00 | Repository and development environment | — | Implementing |
+| M00 | Repository and development environment | — | Completed |
 | M01 | LLM fundamentals | v0.1 | Not Started |
 | M02 | LLM application development | v0.2 | Not Started |
 | M03 | Function calling and operational integrations | v0.3 | Not Started |
@@ -54,76 +54,17 @@ Refer to `docs/roadmap.md` for the prerequisites, development tasks, deliverable
 
 ## 4. Active Milestone
 
-### M00 — Repository and Development Environment
+### M01 — LLM Fundamentals
 
-**Status:** Implementing
+**Status:** Not Started
 
-### Learning and Revision
+### Learning Objectives (from roadmap)
 
-- [x] Review repository organization.
-- [x] Understand Cursor project-level instructions.
-- [x] Understand the purpose of AGENTS.md.
-- [x] Understand Cursor rules (location and application).
-- [x] Review secure environment configuration.
-- [x] Review the architecture decision record format.
-
-### Repository Documentation
-
-- [x] Verify README.md exists.
-- [x] Verify AGENTS.md exists.
-- [x] Verify docs/requirements.md exists.
-- [x] Verify docs/architecture.md exists.
-- [x] Verify docs/roadmap.md exists.
-- [x] Verify docs/progress.md exists.
-- [x] Create initial Cursor rules at project root (`.cursor/rules/project.mdc`, `alwaysApply: true`).
-- [x] Create architecture decision record template (`docs/decisions/0000-template.md`).
-- [x] Configure .gitignore.
-
-### Development Environment
-
-- [x] Select Python version (3.12).
-- [x] Select Python dependency management tooling (`uv`).
-- [x] Initialize Python project (`pyproject.toml`, `.python-version`, `uv.lock`).
-- [x] Configure virtual environment (`.venv`, Python 3.12.13).
-- [ ] Configure formatting and linting.
-- [ ] Configure automated testing.
-- [x] Configure environment variable handling (`.env.example` created; `.env` ignored).
-- [x] Create initial learning directory (`learning/`).
-
-### Verification
-
-- [x] Verify the Git repository (initialized on `main`).
-- [x] Verify the Python development environment (`.venv/bin/python` → 3.12.13).
-- [ ] Execute a basic automated test.
-- [x] Verify sensitive files are excluded from Git (`.env` ignored; `.env.example` trackable; `.venv/` ignored).
-- [x] Verify Cursor can understand project documentation (rules at root with `alwaysApply: true`).
-- [ ] Review M00 completion criteria.
-
-### Observed Repository State (2026-12-05)
-
-Present:
-
-- Git repository on branch `main`
-- `README.md`, `AGENTS.md`
-- `docs/requirements.md`, `docs/architecture.md`, `docs/roadmap.md`, `docs/progress.md`
-- `docs/decisions/0000-template.md`, `docs/decisions/0001-python-toolchain.md`
-- `.gitignore` (Python, secrets, Node, infra, IDE patterns)
-- `.cursor/rules/project.mdc` (`alwaysApply: true`)
-- `.env.example` (APP_ENV, LOG_LEVEL, LLM_PROVIDER, LLM_API_KEY, LLM_MODEL)
-- `pyproject.toml`, `.python-version` (`3.12`), `uv.lock`, `.venv/` (gitignored)
-- `learning/README.md`
-- Placeholder `main.py` from `uv init`
-
-Absent:
-
-- `tests/` directory
-- Formatting, linting, and test tooling (ruff, pytest, etc.)
-
-Untracked (not yet committed): `.cursor/`, `.env.example`, `.gitignore`, `.python-version`, `docs/decisions/`, `docs/progress.md`, `learning/`, `main.py`, `pyproject.toml`, `uv.lock`
+Theoretical prerequisites will be introduced one concept at a time, starting with AI → ML → deep learning → generative AI → LLMs, before API usage and the log summarizer.
 
 ### Next Action
 
-Configure formatting, linting, and automated testing; add a basic passing test.
+Start M01 learning with the first concept: what artificial intelligence means in practice, and how it relates to IncidentLens — before any LLM API work.
 
 ## 5. Active Learning Tracker
 
@@ -139,10 +80,11 @@ Use the following learning statuses:
 
 | Concept | Status | Verification |
 |---|---|---|
-| Repository-level AI agent instructions | Understood | AGENTS.md present and applied in session |
-| Cursor project rules | Understood | Developer relocated rules to `.cursor/rules/`; verified `alwaysApply: true` |
-| Project context management | Understood | Core docs + root Cursor rules in place |
-| Architecture decision records | Understood | Template at `docs/decisions/0000-template.md` reviewed; first real ADR deferred until a decision is accepted |
+| Artificial intelligence (foundational) | Not Started | Pending |
+| Machine learning | Not Started | Pending |
+| Deep learning | Not Started | Pending |
+| Generative AI | Not Started | Pending |
+| Large language models | Not Started | Pending |
 
 A concept should only be marked as understood when the developer can explain it or demonstrate its practical application.
 
@@ -152,10 +94,10 @@ Replace or extend this table when beginning a new milestone. Preserve previous l
 
 | Exercise | Milestone | Status | Location |
 |---|---|---|---|
-| Configure the repository development environment | M00 | In Progress | Repository root |
+| Configure the repository development environment | M00 | Completed | Repository root |
 | Place Cursor rules at project root | M00 | Completed | `.cursor/rules/project.mdc` |
 | Safe environment variable handling | M00 | Completed | `.env.example` |
-| Execute the first automated Python test | M00 | Pending | tests/ |
+| Execute the first automated Python test | M00 | Completed | `tests/test_smoke.py` |
 
 For every practical exercise, record:
 
@@ -189,6 +131,9 @@ Record meaningful verification activities.
 | 2026-12-05 | Cursor rules | Verified `.cursor/rules/project.mdc` at project root | Present; `alwaysApply: true`; `docs/.cursor` removed |
 | 2026-12-05 | Env files | `git check-ignore` + `git status` for `.env` / `.env.example` | `.env` ignored; `.env.example` shows as untracked (trackable) |
 | 2026-12-05 | ADR template | Inspected `docs/decisions/0000-template.md` | Complete template present; no formal ADRs yet |
+| 2026-12-05 | Ruff | `uv run ruff check .` and `ruff format` | All checks passed; files formatted |
+| 2026-12-05 | Pytest | `uv run pytest -v` | 2 passed (`test_python_version`, `test_main_runs`) |
+| 2026-12-05 | M00 criteria | Reviewed against `docs/roadmap.md` | All completion criteria satisfied |
 
 Verification may include:
 
@@ -252,6 +197,30 @@ Deferred work must not interrupt the current milestone unless a dependency or re
 ## 12. Development Session Log
 
 Maintain a concise chronological record of meaningful development sessions.
+
+### Session — 2026-12-05 (tooling + M00 complete)
+
+**Date:** 2026-12-05
+
+**Milestone:** M00 — Repository and Development Environment
+
+**Session objective:** Add ruff/pytest, smoke tests, verify M00 completion criteria.
+
+**Concepts learned:** N/A (familiar tooling).
+
+**Practical exercises completed:** Dev deps installed; smoke tests passed.
+
+**Implementation completed:** ruff + pytest configured in `pyproject.toml`; `tests/test_smoke.py`.
+
+**Files created or modified:** `pyproject.toml`, `uv.lock`, `tests/test_smoke.py`, `docs/progress.md`
+
+**Tests executed and verified results:** `uv run ruff check .` passed; `uv run pytest -v` → 2 passed.
+
+**Architectural decisions:** None new (toolchain already ADR-0001).
+
+**Remaining questions or blockers:** None. M00 marked Completed.
+
+**Next development action:** Begin M01 — first foundational AI concept (before any LLM API calls).
 
 ### Session — 2026-12-05 (Python toolchain)
 
@@ -379,7 +348,57 @@ Avoid duplicating detailed documentation or source code within session records.
 
 ## 13. Completed Milestone History
 
-When a milestone is completed, create a summary using the following template.
+### M00 — Repository and Development Environment
+
+**Milestone ID:** M00
+
+**Milestone name:** Repository and Development Environment
+
+**Start date:** 2026-12-05
+
+**Completion date:** 2026-12-05
+
+**Version:** —
+
+**Learning objectives achieved:**
+
+- Repository organization, AGENTS.md, Cursor rules, secure env config, ADR format.
+
+**Practical exercises completed:**
+
+- Cursor rules at project root; `.env.example`; Python 3.12 + uv project; ruff/pytest; smoke tests.
+
+**Features implemented:**
+
+- No application features (setup only).
+
+**Acceptance criteria satisfied:**
+
+- Repository documentation available.
+- Cursor rules apply project methodology (`alwaysApply: true`).
+- Python development environment works (3.12.13 via uv/`.venv`).
+- Basic automated tests execute successfully (2 passed).
+- Credentials and local env files excluded from Git.
+- Next milestone identified (M01).
+
+**Tests and evaluation results:**
+
+- `uv run ruff check .` — passed
+- `uv run pytest -v` — 2 passed
+
+**Important architectural decisions:**
+
+- ADR-0001: Python 3.12 + uv
+
+**Known limitations:**
+
+- Placeholder `main.py` only; no application package structure yet.
+
+**Relevant commits or documentation:**
+
+- Docs under `docs/`; ADR-0001; `.cursor/rules/project.mdc`; `pyproject.toml`
+
+**Next milestone:** M01 — LLM Fundamentals
 
 ### Milestone Completion Template
 
