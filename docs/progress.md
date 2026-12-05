@@ -25,7 +25,7 @@ This document must be maintained continuously by the AI coding agent in accordan
 |---|---|
 | Current milestone | M01 — LLM Fundamentals |
 | Current phase | AI Engineering Foundations |
-| Status | Not Started |
+| Status | Learning |
 | Current version | Pre-development |
 | Last completed milestone | M00 — Repository and Development Environment |
 | Next milestone | M01 — LLM Fundamentals |
@@ -34,7 +34,7 @@ This document must be maintained continuously by the AI coding agent in accordan
 
 ### Current Objective
 
-Begin M01: learn LLM fundamentals, then build a simple AI-powered log summarizer (v0.1). Do not start implementation until the first M01 concepts are covered.
+Resume M01 learning at concept **17 — Context windows**, then finish remaining fundamentals before API labs and the v0.1 log summarizer.
 
 ### Overall Completion (source of truth)
 
@@ -49,7 +49,7 @@ Milestone weights are fixed and sum to **100%**. Credit a milestone’s full wei
 | ID | Milestone | Weight | Cumulative after completion | Status |
 |---|---|---|---|---|
 | M00 | Repository and development environment | 5% | 5% | Completed |
-| M01 | LLM fundamentals | 9% | 14% | Not Started |
+| M01 | LLM fundamentals | 9% | 14% | Learning |
 | M02 | LLM application development | 9% | 23% | Not Started |
 | M03 | Function calling and operational integrations | 9% | 32% | Not Started |
 | M04 | Agentic AI and asynchronous investigations | 14% | 46% | Not Started |
@@ -69,7 +69,7 @@ Weights roughly reflect roadmap effort (setup lighter; multi-week AI milestones 
 | ID | Milestone | Target Version | Status |
 |---|---|---|---|
 | M00 | Repository and development environment | — | Completed |
-| M01 | LLM fundamentals | v0.1 | Not Started |
+| M01 | LLM fundamentals | v0.1 | Learning |
 | M02 | LLM application development | v0.2 | Not Started |
 | M03 | Function calling and operational integrations | v0.3 | Not Started |
 | M04 | Agentic AI and asynchronous investigations | v0.4 | Not Started |
@@ -88,15 +88,15 @@ Refer to `docs/roadmap.md` for the prerequisites, development tasks, deliverable
 
 ### M01 — LLM Fundamentals
 
-**Status:** Not Started
+**Status:** Learning
 
 ### Learning Objectives (from roadmap)
 
-Theoretical prerequisites will be introduced one concept at a time, starting with AI → ML → deep learning → generative AI → LLMs, before API usage and the log summarizer.
+Theoretical prerequisites introduced one concept at a time. Concepts 1–16 covered in session; **resume at 17 — Context windows**. Then: temperature/sampling, hallucinations, nondeterminism, reasoning models, hosted vs local, APIs, pricing — then practical exercises and the v0.1 log summarizer.
 
 ### Next Action
 
-Start M01 learning with the first concept: what artificial intelligence means in practice, and how it relates to IncidentLens — before any LLM API work.
+**Start from concept 17 — Context windows** (do not restart from concept 1).
 
 ## 5. Active Learning Tracker
 
@@ -112,11 +112,30 @@ Use the following learning statuses:
 
 | Concept | Status | Verification |
 |---|---|---|
-| Artificial intelligence (foundational) | Not Started | Pending |
-| Machine learning | Not Started | Pending |
-| Deep learning | Not Started | Pending |
-| Generative AI | Not Started | Pending |
-| Large language models | Not Started | Pending |
+| Artificial intelligence (foundational) | Understood | Explained rules vs learning for IncidentLens |
+| Machine learning | Understood | Explained training vs inference |
+| Deep learning | Understood | Explained representation learning vs hand features |
+| Generative AI | Understood | Discriminative vs generative for v0.1 |
+| Foundation models | Understood | Explained cost/data reasons to use pretrained models |
+| Large language models | Understood | Described prompt+logs → API → response; noted non-guarantees |
+| Natural language processing | Understood | Summarization as understanding + generation |
+| Tokens and tokenization | Understood | Context limits + cost + signal-in-noise for large logs |
+| Embeddings (conceptual) | Understood | Tokens vs embedding vectors |
+| Neural networks (conceptual) | Understood | Parameters as learned weights (capacity), not vocabulary |
+| Transformers | Understood | Explained architecture role for LLMs |
+| Attention mechanism | Understood | Cannot attend to tokens not in the prompt |
+| Pretraining | Understood | Base model / expensive next-token learning |
+| Post-training | Understood | Instruction-tuning vs domain specialization via prompts |
+| Inference | Understood | API call; weights do not change |
+| Autoregressive text generation | Understood | Next token depends on prior tokens; errors compound |
+| Context windows | Not Started | **Resume here (concept 17)** |
+| Temperature and sampling | Not Started | Pending |
+| Hallucinations | Not Started | Pending |
+| Nondeterministic model outputs | Not Started | Pending |
+| Reasoning and non-reasoning models | Not Started | Pending |
+| Hosted and locally deployed models | Not Started | Pending |
+| Model API fundamentals | Not Started | Pending |
+| Token-based pricing | Not Started | Pending |
 
 A concept should only be marked as understood when the developer can explain it or demonstrate its practical application.
 
@@ -233,6 +252,30 @@ Deferred work must not interrupt the current milestone unless a dependency or re
 ## 12. Development Session Log
 
 Maintain a concise chronological record of meaningful development sessions.
+
+### Session — 2026-12-05 (M01 learning: concepts 1–16)
+
+**Date:** 2026-12-05
+
+**Milestone:** M01 — LLM Fundamentals
+
+**Session objective:** Teach M01 theoretical prerequisites through autoregressive generation.
+
+**Concepts learned:** AI, ML, deep learning, generative AI, foundation models, LLMs, NLP, tokens, embeddings (conceptual), neural nets (conceptual), transformers, attention, pretraining, post-training, inference, autoregressive generation. Clarified parameters ≠ vocabulary.
+
+**Practical exercises completed:** None yet (theory-first).
+
+**Implementation completed:** None (no LLM API work yet).
+
+**Files created or modified:** `docs/progress.md` (status → Learning; learning tracker through concept 16).
+
+**Tests executed and verified results:** N/A
+
+**Architectural decisions:** None.
+
+**Remaining questions or blockers:** None.
+
+**Next development action:** Resume at **concept 17 — Context windows**.
 
 ### Session — 2026-12-05 (pre-commit + development docs)
 
