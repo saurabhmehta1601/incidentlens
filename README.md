@@ -138,6 +138,7 @@ The objective is to develop both a functional software product and a deep unders
 | AGENTS.md | Instructions for AI coding agents |
 | docs/requirements.md | Product requirements and scope |
 | docs/architecture.md | System architecture and component responsibilities |
+| docs/development.md | Local toolchain, setup, and day-to-day commands |
 | docs/roadmap.md | Learning and development roadmap |
 | docs/progress.md | Milestones and development progress |
 | docs/decisions/ | Architecture decision records |

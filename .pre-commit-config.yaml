@@ -1,0 +1,24 @@
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff
+        args: [--fix]
+        stages: [pre-commit]
+      - id: ruff-format
+        stages: [pre-commit]
+
+  - repo: https://github.com/RobertCraigie/pyright-python
+    rev: v1.1.389
+    hooks:
+      - id: pyright
+        stages: [pre-commit]
+
+  - repo: local
+    hooks:
+      - id: pytest
+        name: Run pytest before push
+        entry: uv run pytest
+        language: system
+        pass_filenames: false
+        stages: [pre-push]

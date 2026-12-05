@@ -38,19 +38,25 @@ Refer to `AGENTS.md` for detailed teaching and collaboration instructions.
 
 ## 3. Roadmap Overview
 
-| Milestone | Focus | Estimated Duration |
-|---|---|---|
-| M00 | Project setup | 1–2 days |
-| M01 | LLM fundamentals | 1 week |
-| M02 | LLM application development | 1 week |
-| M03 | Function calling and operational tools | 1 week |
-| M04 | Agentic AI and asynchronous execution | 2 weeks |
-| M05 | Embeddings and RAG | 2 weeks |
-| M06 | Model Context Protocol | 1 week |
-| M07 | AI evaluations | 1 week |
-| M08 | Security and observability | 1 week |
-| M09 | Production deployment | 1 week |
-| M10 | Portfolio release | 1 week |
+| Milestone | Focus | Estimated Duration | Weight | Cumulative % when complete |
+|---|---|---|---|---|
+| M00 | Project setup | 1–2 days | 5% | 5% |
+| M01 | LLM fundamentals | 1 week | 9% | 14% |
+| M02 | LLM application development | 1 week | 9% | 23% |
+| M03 | Function calling and operational tools | 1 week | 9% | 32% |
+| M04 | Agentic AI and asynchronous execution | 2 weeks | 14% | 46% |
+| M05 | Embeddings and RAG | 2 weeks | 14% | 60% |
+| M06 | Model Context Protocol | 1 week | 8% | 68% |
+| M07 | AI evaluations | 1 week | 8% | 76% |
+| M08 | Security and observability | 1 week | 8% | 84% |
+| M09 | Production deployment | 1 week | 8% | 92% |
+| M10 | Portfolio release | 1 week | 8% | 100% |
+
+Weights sum to 100%. They are fixed markers for progress reporting.
+
+The **live overall completion percentage** is stored in `docs/progress.md` (Current Development State → Overall completion). Agents must report that stored value when asked how far the project has progressed — not recalculate it.
+
+Update `docs/progress.md` overall completion to the milestone’s cumulative % only when that milestone’s acceptance criteria are satisfied.
 
 The estimated duration assumes approximately 12–18 hours per week.
 

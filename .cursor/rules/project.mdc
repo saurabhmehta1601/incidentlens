@@ -66,6 +66,7 @@ At the beginning of a development session, inspect the roadmap and progress trac
 - Record only verified implementation and test results.
 - Never fabricate performance metrics or evaluation outcomes.
 - Do not mark a milestone complete until its completion criteria are satisfied.
+- When asked how much of the project is complete, report the stored **Overall completion** percentage, current milestone, and completed/total milestones from `docs/progress.md`. Do not recalculate weights; only update Overall completion when a milestone is marked Completed (use that milestone’s cumulative % from the progress weight table).
 
 ## Primary Rule
 

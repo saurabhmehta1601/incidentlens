@@ -7,6 +7,7 @@ This document tracks the current development and learning progress of IncidentLe
 It serves as the source of truth for:
 
 - Current development milestone.
+- Overall project completion percentage (precomputed; do not recalculate ad hoc).
 - Learning progress.
 - Completed practical exercises.
 - Implemented functionality.
@@ -28,11 +29,40 @@ This document must be maintained continuously by the AI coding agent in accordan
 | Current version | Pre-development |
 | Last completed milestone | M00 — Repository and Development Environment |
 | Next milestone | M01 — LLM Fundamentals |
+| Overall completion | **5%** |
 | Known blockers | None identified |
 
 ### Current Objective
 
 Begin M01: learn LLM fundamentals, then build a simple AI-powered log summarizer (v0.1). Do not start implementation until the first M01 concepts are covered.
+
+### Overall Completion (source of truth)
+
+When the developer asks how much of the project is complete, report:
+
+1. **Overall completion** from the table above (do not recompute from scratch).
+2. Current milestone and status.
+3. Completed vs total milestones (below).
+
+Milestone weights are fixed and sum to **100%**. Credit a milestone’s full weight only when its status is **Completed**. Do not award partial percentage inside an in-progress milestone unless this section is explicitly updated.
+
+| ID | Milestone | Weight | Cumulative after completion | Status |
+|---|---|---|---|---|
+| M00 | Repository and development environment | 5% | 5% | Completed |
+| M01 | LLM fundamentals | 9% | 14% | Not Started |
+| M02 | LLM application development | 9% | 23% | Not Started |
+| M03 | Function calling and operational integrations | 9% | 32% | Not Started |
+| M04 | Agentic AI and asynchronous investigations | 14% | 46% | Not Started |
+| M05 | Embeddings, vector search, and RAG | 14% | 60% | Not Started |
+| M06 | Model Context Protocol | 8% | 68% | Not Started |
+| M07 | AI evaluations and benchmarking | 8% | 76% | Not Started |
+| M08 | AI security, observability, and cost optimization | 8% | 84% | Not Started |
+| M09 | Production deployment | 8% | 92% | Not Started |
+| M10 | Final validation and portfolio release | 8% | 100% | Not Started |
+
+**Update rule:** When a milestone is marked Completed, set **Overall completion** to that milestone’s **Cumulative after completion** value. Keep the weight column unchanged.
+
+Weights roughly reflect roadmap effort (setup lighter; multi-week AI milestones heavier). Same markers appear in `docs/roadmap.md` §3.
 
 ## 3. Milestone Tracker
 
@@ -49,6 +79,8 @@ Begin M01: learn LLM fundamentals, then build a simple AI-powered log summarizer
 | M08 | AI security, observability, and cost optimization | v0.8 | Not Started |
 | M09 | Production deployment | v0.9 | Not Started |
 | M10 | Final validation and portfolio release | v1.0 | Not Started |
+
+**Milestones:** 1 of 11 completed (M00).
 
 Refer to `docs/roadmap.md` for the prerequisites, development tasks, deliverables, and completion criteria of each milestone.
 
@@ -98,6 +130,8 @@ Replace or extend this table when beginning a new milestone. Preserve previous l
 | Place Cursor rules at project root | M00 | Completed | `.cursor/rules/project.mdc` |
 | Safe environment variable handling | M00 | Completed | `.env.example` |
 | Execute the first automated Python test | M00 | Completed | `tests/test_smoke.py` |
+| Pre-commit hooks (Ruff + Pyright on commit; pytest on push) | M00 polish | Completed | `.pre-commit-config.yaml` |
+| Document local development toolchain | M00 polish | Completed | `docs/development.md` |
 
 For every practical exercise, record:
 
@@ -126,6 +160,8 @@ Record meaningful verification activities.
 
 | Date | Component | Test or Verification | Result |
 |---|---|---|---|
+| 2026-12-05 | Pre-commit | `uv run pre-commit run --all-files` | ruff, ruff-format, pyright all Passed |
+| 2026-12-05 | Pre-push | `uv run pre-commit run --all-files --hook-stage pre-push` | pytest Passed (`uv run pytest`) |
 | 2026-12-05 | Repository layout | Compared filesystem to M00 deliverables | Docs and `.gitignore` present; Python env missing |
 | 2026-12-05 | Git | `git status` / work-tree check | Repo initialized; some M00 files still untracked |
 | 2026-12-05 | Cursor rules | Verified `.cursor/rules/project.mdc` at project root | Present; `alwaysApply: true`; `docs/.cursor` removed |
@@ -197,6 +233,30 @@ Deferred work must not interrupt the current milestone unless a dependency or re
 ## 12. Development Session Log
 
 Maintain a concise chronological record of meaningful development sessions.
+
+### Session — 2026-12-05 (pre-commit + development docs)
+
+**Date:** 2026-12-05
+
+**Milestone:** M00 polish (before M01 learning)
+
+**Session objective:** Review developer-added pre-commit setup; document the local toolchain.
+
+**Concepts learned:** Pre-commit config must be named `.pre-commit-config.yaml`; hook pin should match local Ruff version.
+
+**Practical exercises completed:** Pre-commit hooks verified; `docs/development.md` written.
+
+**Implementation completed:** Renamed config to `.pre-commit-config.yaml`; aligned Ruff hook to `v0.17.6`; added `[tool.pyright]`; documented toolchain.
+
+**Files created or modified:** `.pre-commit-config.yaml`, `pyproject.toml`, `docs/development.md`, `README.md`, `AGENTS.md`, `docs/progress.md`, `uv.lock`
+
+**Tests executed and verified results:** `uv run pre-commit run --all-files` → ruff, ruff-format, pyright Passed.
+
+**Architectural decisions:** None new.
+
+**Remaining questions or blockers:** None.
+
+**Next development action:** Begin M01 — first foundational AI concept (before any LLM API calls).
 
 ### Session — 2026-12-05 (tooling + M00 complete)
 
@@ -496,6 +556,7 @@ Before transitioning to another milestone:
 - Confirm the developer understands the required concepts.
 - Record the completed milestone summary.
 - Update the milestone tracker.
+- Set **Overall completion** to the completed milestone’s cumulative % from the weight table.
 - Initialize the next milestone's learning and task checklist.
 
 Do not transition solely because implementation code has been generated.

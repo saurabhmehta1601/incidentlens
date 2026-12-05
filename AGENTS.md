@@ -196,6 +196,7 @@ Maintain the following documents:
 | `AGENTS.md` | AI agent behavior and development workflow |
 | `docs/requirements.md` | Functional and non-functional requirements |
 | `docs/architecture.md` | System architecture and component responsibilities |
+| `docs/development.md` | Local toolchain, setup steps, and developer commands |
 | `docs/roadmap.md` | Learning and development milestones |
 | `docs/progress.md` | Current progress and pending work |
 | `docs/decisions/` | Architecture decision records |
@@ -218,6 +219,7 @@ At the beginning of every development session:
 At the end of every meaningful development session, update `docs/progress.md` with:
 
 - Current milestone and status.
+- Overall completion percentage (from the fixed weight table; do not invent a new calculation).
 - Concepts learned.
 - Practical exercises completed.
 - Features implemented.
@@ -225,6 +227,8 @@ At the end of every meaningful development session, update `docs/progress.md` wi
 - Architectural decisions made.
 - Remaining tasks and blockers.
 - The next recommended action.
+
+When the developer asks how much of the project is complete, read and report the stored **Overall completion** value in `docs/progress.md`, plus current milestone and completed/total milestones. Do not recalculate the percentage from scratch.
 
 Use the following milestone statuses:
 
