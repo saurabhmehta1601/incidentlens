@@ -34,3 +34,8 @@ venv = ".venv"
 include = ["learning", "tests", "main.py"]
 exclude = ["**/__pycache__", ".venv"]
 typeCheckingMode = "basic"
+
+[tool.uv.workspace]
+members = [
+    "learning/exercises/1-api-calling",
+]

@@ -25,7 +25,7 @@ This document must be maintained continuously by the AI coding agent in accordan
 |---|---|
 | Current milestone | M01 — LLM Fundamentals |
 | Current phase | AI Engineering Foundations |
-| Status | Learning |
+| Status | Practicing |
 | Current version | Pre-development |
 | Last completed milestone | M00 — Repository and Development Environment |
 | Next milestone | M01 — LLM Fundamentals |
@@ -34,7 +34,7 @@ This document must be maintained continuously by the AI coding agent in accordan
 
 ### Current Objective
 
-Resume M01 learning at concept **17 — Context windows**, then finish remaining fundamentals before API labs and the v0.1 log summarizer.
+M01 theory verified. Basic LLM API call + token usage printing done (local Ollama). Continue practical exercises (prompts/sampling, hallucinations/truncated context), then design/build the v0.1 log summarizer.
 
 ### Overall Completion (source of truth)
 
@@ -49,7 +49,7 @@ Milestone weights are fixed and sum to **100%**. Credit a milestone’s full wei
 | ID | Milestone | Weight | Cumulative after completion | Status |
 |---|---|---|---|---|
 | M00 | Repository and development environment | 5% | 5% | Completed |
-| M01 | LLM fundamentals | 9% | 14% | Learning |
+| M01 | LLM fundamentals | 9% | 14% | Practicing |
 | M02 | LLM application development | 9% | 23% | Not Started |
 | M03 | Function calling and operational integrations | 9% | 32% | Not Started |
 | M04 | Agentic AI and asynchronous investigations | 14% | 46% | Not Started |
@@ -69,7 +69,7 @@ Weights roughly reflect roadmap effort (setup lighter; multi-week AI milestones 
 | ID | Milestone | Target Version | Status |
 |---|---|---|---|
 | M00 | Repository and development environment | — | Completed |
-| M01 | LLM fundamentals | v0.1 | Learning |
+| M01 | LLM fundamentals | v0.1 | Practicing |
 | M02 | LLM application development | v0.2 | Not Started |
 | M03 | Function calling and operational integrations | v0.3 | Not Started |
 | M04 | Agentic AI and asynchronous investigations | v0.4 | Not Started |
@@ -88,15 +88,15 @@ Refer to `docs/roadmap.md` for the prerequisites, development tasks, deliverable
 
 ### M01 — LLM Fundamentals
 
-**Status:** Learning
+**Status:** Practicing
 
 ### Learning Objectives (from roadmap)
 
-Theoretical prerequisites introduced one concept at a time. Concepts 1–16 covered in session; **resume at 17 — Context windows**. Then: temperature/sampling, hallucinations, nondeterminism, reasoning models, hosted vs local, APIs, pricing — then practical exercises and the v0.1 log summarizer.
+Theoretical prerequisites 1–24 covered and batch-verified. Basic API call exercise completed. Remaining: prompts/sampling and hallucination/context experiments, then v0.1 AI log summarizer.
 
 ### Next Action
 
-**Start from concept 17 — Context windows** (do not restart from concept 1).
+Continue M01 practical exercises: experiment with prompts and sampling parameters; then observe hallucinations and truncated/incomplete context.
 
 ## 5. Active Learning Tracker
 
@@ -128,14 +128,14 @@ Use the following learning statuses:
 | Post-training | Understood | Instruction-tuning vs domain specialization via prompts |
 | Inference | Understood | API call; weights do not change |
 | Autoregressive text generation | Understood | Next token depends on prior tokens; errors compound |
-| Context windows | Not Started | **Resume here (concept 17)** |
-| Temperature and sampling | Not Started | Pending |
-| Hallucinations | Not Started | Pending |
-| Nondeterministic model outputs | Not Started | Pending |
-| Reasoning and non-reasoning models | Not Started | Pending |
-| Hosted and locally deployed models | Not Started | Pending |
-| Model API fundamentals | Not Started | Pending |
-| Token-based pricing | Not Started | Pending |
+| Context windows | Understood | Input+output share window; cannot fill with logs alone |
+| Temperature and sampling | Understood | Higher temp → more varied outputs; low for steadier summaries |
+| Hallucinations | Understood | Confident but wrong; must not treat as verified fact |
+| Nondeterministic model outputs | Understood | Sampling yields different completions for same prompt |
+| Reasoning and non-reasoning models | Understood | Hard/sparse-log cases need more deliberate reasoning capacity |
+| Hosted and locally deployed models | Understood | Hosted = fast start; local = infra tradeoff / possible cost save |
+| Model API fundamentals | Understood | CLI sends request (prompt/logs); receives generated text (usage too) |
+| Token-based pricing | Understood | Cost ≈ input tokens + output tokens × model rates |
 
 A concept should only be marked as understood when the developer can explain it or demonstrate its practical application.
 
@@ -151,6 +151,9 @@ Replace or extend this table when beginning a new milestone. Preserve previous l
 | Execute the first automated Python test | M00 | Completed | `tests/test_smoke.py` |
 | Pre-commit hooks (Ruff + Pyright on commit; pytest on push) | M00 polish | Completed | `.pre-commit-config.yaml` |
 | Document local development toolchain | M00 polish | Completed | `docs/development.md` |
+| Send a basic LLM request from Python | M01 | Completed | `learning/exercises/1-api-calling/1-basic.py` |
+| Experiment with prompts and sampling | M01 | Not Started | `learning/` |
+| Measure tokens; observe hallucinations / truncated context | M01 | Practicing | `learning/exercises/1-api-calling/1-basic.py` (token usage via `usage_metadata`; hallucinations/truncated context still open) |
 
 For every practical exercise, record:
 
@@ -179,6 +182,7 @@ Record meaningful verification activities.
 
 | Date | Component | Test or Verification | Result |
 |---|---|---|---|
+| 2026-12-08 | M01 basic API call | Manual run of `learning/exercises/1-api-calling/1-basic.py` against local Ollama (`qwen3:8b`) | Multi-turn chat works; Rich Markdown output; `usage_metadata` printed per turn; exit before append |
 | 2026-12-05 | Pre-commit | `uv run pre-commit run --all-files` | ruff, ruff-format, pyright all Passed |
 | 2026-12-05 | Pre-push | `uv run pre-commit run --all-files --hook-stage pre-push` | pytest Passed (`uv run pytest`) |
 | 2026-12-05 | Repository layout | Compared filesystem to M00 deliverables | Docs and `.gitignore` present; Python env missing |
@@ -252,6 +256,54 @@ Deferred work must not interrupt the current milestone unless a dependency or re
 ## 12. Development Session Log
 
 Maintain a concise chronological record of meaningful development sessions.
+
+### Session — 2026-12-08 (M01 practical: basic API call)
+
+**Date:** 2026-12-08
+
+**Milestone:** M01 — LLM Fundamentals
+
+**Session objective:** Complete first LLM API practical exercise and record progress.
+
+**Concepts learned / applied:** Local model inference (Ollama), chat message history, temperature=0, token usage metadata, multi-turn context accumulation.
+
+**Practical exercises completed:** Send a basic LLM request from Python (with Rich console UI and exit handling). Token consumption measured via `response.usage_metadata` each turn.
+
+**Implementation completed:** None (learning exercise only; not production app code).
+
+**Files created or modified:** `learning/exercises/1-api-calling/1-basic.py`, `learning/exercises/1-api-calling/pyproject.toml` (LangChain Ollama + Rich; uv workspace member), `docs/progress.md`.
+
+**Tests executed and verified results:** Manual interactive verification against Ollama at `http://localhost:11434` with model `qwen3:8b`.
+
+**Architectural decisions:** Used local Ollama for M01 labs (no hosted API key required). LangChain used for the learning script; raw provider SDK still useful later for understanding the request/response contract without a framework.
+
+**Remaining questions or blockers:** None. Hallucination and truncated-context observation still outstanding as part of the same tracker row.
+
+**Next development action:** Experiment with prompts and sampling; then observe hallucinations and incomplete/truncated context.
+
+### Session — 2026-12-05 (M01 theory verified → practicing)
+
+**Date:** 2026-12-05
+
+**Milestone:** M01 — LLM Fundamentals
+
+**Session objective:** Batch-verify concepts 17–24 after external study; gate progress to practical exercises.
+
+**Concepts learned:** Context windows, temperature/sampling, nondeterminism, hallucinations, reasoning vs simpler cases, hosted vs local, API call shape, token pricing — verified via Q&A.
+
+**Practical exercises completed:** None yet.
+
+**Implementation completed:** None.
+
+**Files created or modified:** `docs/progress.md` (theory complete; status → Practicing).
+
+**Tests executed and verified results:** N/A (oral verification).
+
+**Architectural decisions:** None.
+
+**Remaining questions or blockers:** Minor clarifications on reasoning-model product distinction and API response metadata (usage) — not blocking labs.
+
+**Next development action:** First `learning/` exercise — basic LLM API call from Python.
 
 ### Session — 2026-12-05 (M01 learning: concepts 1–16)
 
