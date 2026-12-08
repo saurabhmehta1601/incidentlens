@@ -25,7 +25,7 @@ This document must be maintained continuously by the AI coding agent in accordan
 |---|---|
 | Current milestone | M01 — LLM Fundamentals |
 | Current phase | AI Engineering Foundations |
-| Status | Practicing |
+| Status | Designing |
 | Current version | Pre-development |
 | Last completed milestone | M00 — Repository and Development Environment |
 | Next milestone | M01 — LLM Fundamentals |
@@ -34,7 +34,7 @@ This document must be maintained continuously by the AI coding agent in accordan
 
 ### Current Objective
 
-M01 theory verified. Basic LLM API call + token usage printing done (local Ollama). Continue practical exercises (prompts/sampling, hallucinations/truncated context), then design/build the v0.1 log summarizer.
+M01 theory + practical labs locked (API call, tokens, hallucination abstain, truncated-context drop, temperature nondeterminism). Next: requirements analysis and design for the v0.1 AI log summarizer, then implement.
 
 ### Overall Completion (source of truth)
 
@@ -49,7 +49,7 @@ Milestone weights are fixed and sum to **100%**. Credit a milestone’s full wei
 | ID | Milestone | Weight | Cumulative after completion | Status |
 |---|---|---|---|---|
 | M00 | Repository and development environment | 5% | 5% | Completed |
-| M01 | LLM fundamentals | 9% | 14% | Practicing |
+| M01 | LLM fundamentals | 9% | 14% | Designing |
 | M02 | LLM application development | 9% | 23% | Not Started |
 | M03 | Function calling and operational integrations | 9% | 32% | Not Started |
 | M04 | Agentic AI and asynchronous investigations | 14% | 46% | Not Started |
@@ -69,7 +69,7 @@ Weights roughly reflect roadmap effort (setup lighter; multi-week AI milestones 
 | ID | Milestone | Target Version | Status |
 |---|---|---|---|
 | M00 | Repository and development environment | — | Completed |
-| M01 | LLM fundamentals | v0.1 | Practicing |
+| M01 | LLM fundamentals | v0.1 | Designing |
 | M02 | LLM application development | v0.2 | Not Started |
 | M03 | Function calling and operational integrations | v0.3 | Not Started |
 | M04 | Agentic AI and asynchronous investigations | v0.4 | Not Started |
@@ -88,15 +88,15 @@ Refer to `docs/roadmap.md` for the prerequisites, development tasks, deliverable
 
 ### M01 — LLM Fundamentals
 
-**Status:** Practicing
+**Status:** Designing
 
 ### Learning Objectives (from roadmap)
 
-Theoretical prerequisites 1–24 covered and batch-verified. Basic API call exercise completed. Remaining: prompts/sampling and hallucination/context experiments, then v0.1 AI log summarizer.
+Theoretical prerequisites 1–24 covered and batch-verified. Practical labs verified and locked: basic API call, token usage, grounded “not found” when facts missing, full log message dropped when `num_ctx` too small, nondeterminism at higher temperature vs stability at 0. Remaining: v0.1 AI log summarizer (requirements → design → implement).
 
 ### Next Action
 
-Continue M01 practical exercises: experiment with prompts and sampling parameters; then observe hallucinations and truncated/incomplete context.
+Analyze requirements for the v0.1 AI log summarizer, then design components before writing production code.
 
 ## 5. Active Learning Tracker
 
@@ -152,8 +152,8 @@ Replace or extend this table when beginning a new milestone. Preserve previous l
 | Pre-commit hooks (Ruff + Pyright on commit; pytest on push) | M00 polish | Completed | `.pre-commit-config.yaml` |
 | Document local development toolchain | M00 polish | Completed | `docs/development.md` |
 | Send a basic LLM request from Python | M01 | Completed | `learning/exercises/1-api-calling/1-basic.py` |
-| Experiment with prompts and sampling | M01 | Not Started | `learning/` |
-| Measure tokens; observe hallucinations / truncated context | M01 | Practicing | `learning/exercises/1-api-calling/1-basic.py` (token usage via `usage_metadata`; hallucinations/truncated context still open) |
+| Experiment with prompts and sampling | M01 | Completed | `learning/exercises/1-api-calling/2-hallucinations.py` — temp>0 varies across runs; temp=0 stable |
+| Measure tokens; observe hallucinations / truncated context | M01 | Completed | `1-basic.py` (usage); `2-hallucinations.py` — abstain when missing; small `num_ctx` drops whole log message |
 
 For every practical exercise, record:
 
@@ -182,6 +182,7 @@ Record meaningful verification activities.
 
 | Date | Component | Test or Verification | Result |
 |---|---|---|---|
+| 2026-12-08 | M01 hallucinations / context / sampling | Manual runs of `2-hallucinations.py` (Ollama `qwen3:8b`) | Missing-fact → “not found”; small `num_ctx` drops entire log message; higher temp → different answers each run; temp=0 steadier |
 | 2026-12-08 | M01 basic API call | Manual run of `learning/exercises/1-api-calling/1-basic.py` against local Ollama (`qwen3:8b`) | Multi-turn chat works; Rich Markdown output; `usage_metadata` printed per turn; exit before append |
 | 2026-12-05 | Pre-commit | `uv run pre-commit run --all-files` | ruff, ruff-format, pyright all Passed |
 | 2026-12-05 | Pre-push | `uv run pre-commit run --all-files --hook-stage pre-push` | pytest Passed (`uv run pytest`) |
@@ -256,6 +257,54 @@ Deferred work must not interrupt the current milestone unless a dependency or re
 ## 12. Development Session Log
 
 Maintain a concise chronological record of meaningful development sessions.
+
+### Session — 2026-12-08 (M01 practical: hallucination / context / sampling verified)
+
+**Date:** 2026-12-08
+
+**Milestone:** M01 — LLM Fundamentals
+
+**Session objective:** Complete remaining M01 practical observations before v0.1 summarizer design.
+
+**Concepts learned / applied:** Abstention vs hallucination when evidence missing; context window as hard capacity (oversized log message dropped); temperature controls sampling variability / nondeterminism.
+
+**Practical exercises completed:** Prompts/sampling; hallucinations and truncated context (plus earlier basic API + tokens).
+
+**Implementation completed:** None (learning only).
+
+**Files created or modified:** `learning/exercises/1-api-calling/2-hallucinations.py` (developer), `docs/progress.md`.
+
+**Tests executed and verified results:** Developer-verified: missing fact → not found; small `num_ctx` → log message unavailable; temp>0 → divergent answers; temp=0 → stable.
+
+**Architectural decisions:** None new.
+
+**Remaining questions or blockers:** None.
+
+**Next development action:** Requirements analysis and design for the v0.1 AI log summarizer (still M01; no agent frameworks).
+
+### Session — 2026-12-08 (M01 practical: hallucination / context lab started)
+
+**Date:** 2026-12-08
+
+**Milestone:** M01 — LLM Fundamentals
+
+**Session objective:** Orient after basic API calling; continue hallucination and context-window experiments.
+
+**Concepts learned / applied:** Temperature tuning, manual context window (`num_ctx`), grounding answers in a provided incident log via LangChain + local Ollama.
+
+**Practical exercises completed:** Basic LLM API calling confirmed done. Hallucination/truncated-context lab started.
+
+**Implementation completed:** None (learning exercise only).
+
+**Files created or modified:** `learning/exercises/1-api-calling/2-hallucinations.py` (developer), `docs/progress.md`.
+
+**Tests executed and verified results:** Manual runs against local Ollama with a log file; diagnosis prompts tried with adjusted temperature and large `num_ctx`.
+
+**Architectural decisions:** None new.
+
+**Remaining questions or blockers:** None (superseded by verification session above).
+
+**Next development action:** Probe missing facts / small `num_ctx` / temperature variance.
 
 ### Session — 2026-12-08 (M01 practical: basic API call)
 

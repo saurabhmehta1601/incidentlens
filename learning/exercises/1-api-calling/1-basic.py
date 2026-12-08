@@ -1,5 +1,8 @@
-# This is basic example on how to call LLM API using LangChain and Ollama
-# The terminal output is styled with Rich library
+# * Basic example: call an LLM API using LangChain and Ollama.
+# * Prior turns are passed back so the model has chat history.
+# * Try different temperatures; rerun the same prompt to compare outputs.
+# * Hallucination: give a made-up fact and see if the model invents details.
+# * Terminal output is styled with Rich.
 
 from langchain_core.messages import AIMessage, HumanMessage
 from langchain_ollama import ChatOllama
@@ -15,7 +18,7 @@ AI_MODEL = "qwen3:8b"
 
 def start_conversations():
     model = ChatOllama(
-        model=AI_MODEL, base_url=API_ENDPOINT_URL, temperature=0, reasoning=False
+        model=AI_MODEL, base_url=API_ENDPOINT_URL, temperature=1.7, reasoning=False
     )
 
     conversations = []
