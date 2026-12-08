@@ -1,3 +1,19 @@
+# M01 learning exercise: one-shot AI log summarizer CLI (not production code).
+#
+# Purpose:
+# * Take a log file path from the command line and summarize it with a local LLM.
+# * Practice grounding: instruct the model to use only the log and note gaps.
+#
+# Objectives:
+# * Build a non-interactive CLI (path in → structured report out).
+# * Enforce a context budget: refuse logs that exceed LOG_MAX_TOKENS
+#   (NUM_CTX minus reserved output tokens) before calling the model.
+# * Ask for a fixed report shape: error summary, affected components,
+#   possible explanations, and missing information.
+# * Prefer low temperature for steadier investigation-style output.
+#
+# Run: uv run main.py path/to/log
+
 import sys
 from pathlib import Path
 

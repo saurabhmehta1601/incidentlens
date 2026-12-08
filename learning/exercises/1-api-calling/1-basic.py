@@ -1,8 +1,16 @@
-# * Basic example: call an LLM API using LangChain and Ollama.
-# * Prior turns are passed back so the model has chat history.
-# * Try different temperatures; rerun the same prompt to compare outputs.
-# * Hallucination: give a made-up fact and see if the model invents details.
-# * Terminal output is styled with Rich.
+# M01 learning exercise: basic LLM API calling (not production code).
+#
+# Purpose:
+# * Call a local Ollama model from Python via LangChain.
+# * See how multi-turn chat works when prior messages are resent each turn.
+#
+# Objectives:
+# * Send prompts and print the model reply (Rich Markdown + usage metadata).
+# * Keep conversation history in a list of HumanMessage / AIMessage.
+# * Experiment with temperature: rerun the same prompt and compare outputs.
+# * Type exit to leave the loop without appending a final user turn.
+#
+# Run: uv run 1-basic.py
 
 from langchain_core.messages import AIMessage, HumanMessage
 from langchain_ollama import ChatOllama
