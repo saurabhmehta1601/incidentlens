@@ -38,4 +38,5 @@ typeCheckingMode = "basic"
 [tool.uv.workspace]
 members = [
     "learning/exercises/1-api-calling",
+    "learning/exercises/2-log-summarizer",
 ]

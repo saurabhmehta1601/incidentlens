@@ -23,18 +23,18 @@ This document must be maintained continuously by the AI coding agent in accordan
 
 | Attribute | Value |
 |---|---|
-| Current milestone | M01 — LLM Fundamentals |
+| Current milestone | M02 — LLM Application Development |
 | Current phase | AI Engineering Foundations |
-| Status | Designing |
-| Current version | Pre-development |
-| Last completed milestone | M00 — Repository and Development Environment |
-| Next milestone | M01 — LLM Fundamentals |
-| Overall completion | **5%** |
+| Status | Not Started |
+| Current version | v0.1 (learning summarizer) |
+| Last completed milestone | M01 — LLM Fundamentals |
+| Next milestone | M02 — LLM Application Development |
+| Overall completion | **14%** |
 | Known blockers | None identified |
 
 ### Current Objective
 
-M01 theory + practical labs locked (API call, tokens, hallucination abstain, truncated-context drop, temperature nondeterminism). Next: requirements analysis and design for the v0.1 AI log summarizer, then implement.
+M01 completed. Begin M02 when ready: reliable LLM application patterns (structured outputs, validation, persistence) — learn prerequisites first.
 
 ### Overall Completion (source of truth)
 
@@ -49,7 +49,7 @@ Milestone weights are fixed and sum to **100%**. Credit a milestone’s full wei
 | ID | Milestone | Weight | Cumulative after completion | Status |
 |---|---|---|---|---|
 | M00 | Repository and development environment | 5% | 5% | Completed |
-| M01 | LLM fundamentals | 9% | 14% | Designing |
+| M01 | LLM fundamentals | 9% | 14% | Completed |
 | M02 | LLM application development | 9% | 23% | Not Started |
 | M03 | Function calling and operational integrations | 9% | 32% | Not Started |
 | M04 | Agentic AI and asynchronous investigations | 14% | 46% | Not Started |
@@ -69,7 +69,7 @@ Weights roughly reflect roadmap effort (setup lighter; multi-week AI milestones 
 | ID | Milestone | Target Version | Status |
 |---|---|---|---|
 | M00 | Repository and development environment | — | Completed |
-| M01 | LLM fundamentals | v0.1 | Designing |
+| M01 | LLM fundamentals | v0.1 | Completed |
 | M02 | LLM application development | v0.2 | Not Started |
 | M03 | Function calling and operational integrations | v0.3 | Not Started |
 | M04 | Agentic AI and asynchronous investigations | v0.4 | Not Started |
@@ -80,23 +80,23 @@ Weights roughly reflect roadmap effort (setup lighter; multi-week AI milestones 
 | M09 | Production deployment | v0.9 | Not Started |
 | M10 | Final validation and portfolio release | v1.0 | Not Started |
 
-**Milestones:** 1 of 11 completed (M00).
+**Milestones:** 2 of 11 completed (M00, M01).
 
 Refer to `docs/roadmap.md` for the prerequisites, development tasks, deliverables, and completion criteria of each milestone.
 
 ## 4. Active Milestone
 
-### M01 — LLM Fundamentals
+### M02 — LLM Application Development
 
-**Status:** Designing
+**Status:** Not Started
 
 ### Learning Objectives (from roadmap)
 
-Theoretical prerequisites 1–24 covered and batch-verified. Practical labs verified and locked: basic API call, token usage, grounded “not found” when facts missing, full log message dropped when `num_ctx` too small, nondeterminism at higher temperature vs stability at 0. Remaining: v0.1 AI log summarizer (requirements → design → implement).
+See `docs/roadmap.md` M02. Start with theoretical prerequisites when the next session begins.
 
 ### Next Action
 
-Analyze requirements for the v0.1 AI log summarizer, then design components before writing production code.
+Open M02: read roadmap prerequisites, then begin concept teaching before implementation.
 
 ## 5. Active Learning Tracker
 
@@ -154,6 +154,7 @@ Replace or extend this table when beginning a new milestone. Preserve previous l
 | Send a basic LLM request from Python | M01 | Completed | `learning/exercises/1-api-calling/1-basic.py` |
 | Experiment with prompts and sampling | M01 | Completed | `learning/exercises/1-api-calling/2-hallucinations.py` — temp>0 varies across runs; temp=0 stable |
 | Measure tokens; observe hallucinations / truncated context | M01 | Completed | `1-basic.py` (usage); `2-hallucinations.py` — abstain when missing; small `num_ctx` drops whole log message |
+| Learning-grade AI log summarizer CLI | M01 | Completed | `learning/exercises/2-log-summarizer/main.py` + fixture `log` |
 
 For every practical exercise, record:
 
@@ -172,7 +173,7 @@ As development progresses, maintain the following information:
 
 | Feature | Milestone | Implementation Location | Verification Status |
 |---|---|---|---|
-| — | — | — | — |
+| AI log summarizer (learning-grade CLI) | M01 / v0.1 | `learning/exercises/2-log-summarizer/` | Manual run verified (structured sections + size gate) |
 
 Do not list proposed functionality as implemented functionality.
 
@@ -182,6 +183,8 @@ Record meaningful verification activities.
 
 | Date | Component | Test or Verification | Result |
 |---|---|---|---|
+| 2026-12-08 | M01 learning log summarizer (final) | Re-run with structured `SYSTEM_PROMPT` + `LOG_MAX_TOKENS = NUM_CTX - 3000` | Four sections present (Error summary, Affected components, Possible explanations, Missing information); hypotheses grounded; gaps called out |
+| 2026-12-08 | M01 learning log summarizer | Manual `uv run main.py …/log` and oversized `log copy` | Summary printed (AccessDenied / DLQ / queue backlog); oversized → refuse (~36367 tokens) |
 | 2026-12-08 | M01 hallucinations / context / sampling | Manual runs of `2-hallucinations.py` (Ollama `qwen3:8b`) | Missing-fact → “not found”; small `num_ctx` drops entire log message; higher temp → different answers each run; temp=0 steadier |
 | 2026-12-08 | M01 basic API call | Manual run of `learning/exercises/1-api-calling/1-basic.py` against local Ollama (`qwen3:8b`) | Multi-turn chat works; Rich Markdown output; `usage_metadata` printed per turn; exit before append |
 | 2026-12-05 | Pre-commit | `uv run pre-commit run --all-files` | ruff, ruff-format, pyright all Passed |
@@ -257,6 +260,30 @@ Deferred work must not interrupt the current milestone unless a dependency or re
 ## 12. Development Session Log
 
 Maintain a concise chronological record of meaningful development sessions.
+
+### Session — 2026-12-08 (M01 complete: learning log summarizer)
+
+**Date:** 2026-12-08
+
+**Milestone:** M01 — LLM Fundamentals
+
+**Session objective:** Finish and verify the learning-grade v0.1 log summarizer; close M01.
+
+**Concepts learned / applied:** Reserved output budget in context window (`LOG_MAX_TOKENS`); structured system prompts for reproducible report shape; grounding + missing-information sections.
+
+**Practical exercises completed:** Learning-grade AI log summarizer CLI.
+
+**Implementation completed:** `learning/exercises/2-log-summarizer/main.py` (CLI, token gate, structured prompt); synthetic fixture `log`.
+
+**Files created or modified:** `learning/exercises/2-log-summarizer/*`, `docs/progress.md`.
+
+**Tests executed and verified results:** Manual runs show four required sections; size gate rejects oversized input; argv `< 2` guard in place.
+
+**Architectural decisions:** M01 v0.1 remains under `learning/` only (not production package).
+
+**Remaining questions or blockers:** None.
+
+**Next development action:** Begin M02 — LLM Application Development (prerequisites first).
 
 ### Session — 2026-12-08 (M01 practical: hallucination / context / sampling verified)
 
@@ -603,6 +630,59 @@ Avoid duplicating detailed documentation or source code within session records.
 - Docs under `docs/`; ADR-0001; `.cursor/rules/project.mdc`; `pyproject.toml`
 
 **Next milestone:** M01 — LLM Fundamentals
+
+### M01 — LLM Fundamentals
+
+**Milestone ID:** M01
+
+**Milestone name:** LLM Fundamentals
+
+**Start date:** 2026-12-05
+
+**Completion date:** 2026-12-08
+
+**Version:** v0.1 (learning-grade)
+
+**Learning objectives achieved:**
+
+- LLM fundamentals through tokens, context windows, temperature, hallucinations, pricing, and API calling.
+- Practical observation of abstention, truncated context, and nondeterminism.
+
+**Practical exercises completed:**
+
+- Basic LangChain/Ollama chat + token usage.
+- Hallucination / truncated-context / sampling labs.
+- Learning-grade log summarizer CLI with size gate and structured report.
+
+**Features implemented:**
+
+- AI log summarizer under `learning/exercises/2-log-summarizer/` (not production package).
+
+**Acceptance criteria satisfied:**
+
+- Developer can explain LLM generation, tokens/context, hallucinations, and token pricing.
+- Independent LLM calls from Python.
+- Working log summarizer with summary, components, explanations, and missing information.
+
+**Tests and evaluation results:**
+
+- Manual structured-output runs on synthetic `log`.
+- Oversized input refused via `LOG_MAX_TOKENS = NUM_CTX - GENERATED_SUMMARY_MAX_TOKENS`.
+
+**Important architectural decisions:**
+
+- M01 deliverable stays in `learning/` only.
+
+**Known limitations:**
+
+- Token estimate is `len//4` (approximate).
+- No production packaging, persistence, or structured-output validation yet (M02+).
+
+**Relevant commits or documentation:**
+
+- `learning/exercises/1-api-calling/`, `learning/exercises/2-log-summarizer/`, `docs/progress.md`
+
+**Next milestone:** M02 — LLM Application Development
 
 ### Milestone Completion Template
 

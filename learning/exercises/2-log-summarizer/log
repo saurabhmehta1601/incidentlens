@@ -1,0 +1,40 @@
+001 2026-12-08T09:00:00.102Z INFO  service=log-ingest component=worker msg="worker started" version=2.8.1 concurrency=4
+002 2026-12-08T09:00:00.318Z INFO  service=log-ingest component=queue msg="connected to RabbitMQ" queue=raw-logs
+003 2026-12-08T09:00:01.006Z INFO  service=log-ingest component=storage msg="S3 client initialized" bucket=incidentlens-logs region=ap-south-1
+004 2026-12-08T09:01:12.441Z INFO  service=log-ingest component=worker msg="batch received" batch_id=b-7101 records=500
+005 2026-12-08T09:01:13.202Z INFO  service=log-ingest component=storage msg="batch uploaded" batch_id=b-7101 key=raw/2026/12/08/b-7101.jsonl records=500
+006 2026-12-08T09:01:13.218Z INFO  service=log-ingest component=queue msg="batch acknowledged" batch_id=b-7101
+007 2026-12-08T09:03:48.090Z WARN  service=log-ingest component=mongodb msg="metadata read took longer than expected" duration_ms=820 threshold_ms=500
+008 2026-12-08T09:03:48.114Z INFO  service=log-ingest component=mongodb msg="metadata read completed" duration_ms=844
+009 2026-12-08T09:05:00.000Z INFO  service=deploy component=release msg="deployment started" release=2.8.2 change=log-storage-role
+010 2026-12-08T09:05:18.335Z INFO  service=deploy component=release msg="deployment completed" release=2.8.2
+011 2026-12-08T09:05:20.044Z INFO  service=log-ingest component=worker msg="worker started" version=2.8.2 concurrency=4
+012 2026-12-08T09:05:20.207Z INFO  service=log-ingest component=queue msg="connected to RabbitMQ" queue=raw-logs
+013 2026-12-08T09:05:20.390Z INFO  service=log-ingest component=storage msg="S3 client initialized" bucket=incidentlens-logs region=ap-south-1
+014 2026-12-08T09:06:02.108Z INFO  service=log-ingest component=worker msg="batch received" batch_id=b-7102 records=500 attempt=1
+015 2026-12-08T09:06:02.593Z ERROR service=log-ingest component=storage msg="batch upload failed" batch_id=b-7102 operation=PutObject status=403 code=AccessDenied bucket=incidentlens-logs key=raw/2026/12/08/b-7102.jsonl
+016 2026-12-08T09:06:02.599Z WARN  service=log-ingest component=worker msg="batch scheduled for retry" batch_id=b-7102 attempt=1 next_retry_seconds=5
+017 2026-12-08T09:06:07.635Z INFO  service=log-ingest component=worker msg="retrying batch" batch_id=b-7102 attempt=2
+018 2026-12-08T09:06:08.102Z ERROR service=log-ingest component=storage msg="batch upload failed" batch_id=b-7102 operation=PutObject status=403 code=AccessDenied
+019 2026-12-08T09:06:08.109Z WARN  service=log-ingest component=worker msg="batch scheduled for retry" batch_id=b-7102 attempt=2 next_retry_seconds=15
+020 2026-12-08T09:06:10.014Z INFO  service=api component=health msg="health check passed" status=200
+021 2026-12-08T09:06:15.886Z INFO  service=log-ingest component=worker msg="batch received" batch_id=b-7103 records=480 attempt=1
+022 2026-12-08T09:06:16.311Z ERROR service=log-ingest component=storage msg="batch upload failed" batch_id=b-7103 operation=PutObject status=403 code=AccessDenied
+023 2026-12-08T09:06:23.155Z INFO  service=log-ingest component=worker msg="retrying batch" batch_id=b-7102 attempt=3
+024 2026-12-08T09:06:23.618Z ERROR service=log-ingest component=storage msg="batch upload failed" batch_id=b-7102 operation=PutObject status=403 code=AccessDenied
+025 2026-12-08T09:06:23.631Z ERROR service=log-ingest component=worker msg="retry limit reached; batch sent to dead-letter queue" batch_id=b-7102 attempts=3 records=500 dlq=raw-logs-dlq
+026 2026-12-08T09:07:00.014Z WARN  service=metrics component=queue msg="raw log queue depth increasing" queue=raw-logs depth=142 previous_depth=18
+027 2026-12-08T09:07:05.290Z INFO  service=log-ingest component=worker msg="batch received" batch_id=b-7104 records=500 attempt=1
+028 2026-12-08T09:07:05.759Z ERROR service=log-ingest component=storage msg="batch upload failed" batch_id=b-7104 operation=PutObject status=403 code=AccessDenied
+029 2026-12-08T09:07:18.112Z INFO  service=log-ingest component=worker msg="retrying batch" batch_id=b-7103 attempt=2
+030 2026-12-08T09:07:18.565Z ERROR service=log-ingest component=storage msg="batch upload failed" batch_id=b-7103 operation=PutObject status=403 code=AccessDenied
+031 2026-12-08T09:08:00.208Z WARN  service=summarizer component=reader msg="no new log objects found" prefix=raw/2026/12/08/ last_seen_batch=b-7101
+032 2026-12-08T09:08:00.225Z INFO  service=summarizer component=reader msg="poll completed" objects_processed=0
+033 2026-12-08T09:08:12.003Z WARN  service=metrics component=queue msg="raw log queue depth increasing" queue=raw-logs depth=387 previous_depth=142
+034 2026-12-08T09:08:24.471Z INFO  service=log-ingest component=worker msg="retrying batch" batch_id=b-7103 attempt=3
+035 2026-12-08T09:08:24.931Z ERROR service=log-ingest component=storage msg="batch upload failed" batch_id=b-7103 operation=PutObject status=403 code=AccessDenied
+036 2026-12-08T09:08:24.942Z ERROR service=log-ingest component=worker msg="retry limit reached; batch sent to dead-letter queue" batch_id=b-7103 attempts=3 records=480 dlq=raw-logs-dlq
+037 2026-12-08T09:09:00.030Z INFO  service=api component=health msg="health check passed" status=200
+038 2026-12-08T09:09:02.391Z WARN  service=summarizer component=freshness msg="latest available logs are stale" last_log_time=2026-12-08T09:01:13.202Z staleness_seconds=469
+039 2026-12-08T09:09:04.221Z WARN  service=metrics component=queue msg="dead-letter queue has messages" queue=raw-logs-dlq batches=2
+040 2026-12-08T09:09:15.805Z ERROR service=alerting component=incident msg="log ingestion failure threshold exceeded" failed_uploads_5m=9 queue_depth=520
