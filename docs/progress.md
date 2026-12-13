@@ -25,16 +25,16 @@ This document must be maintained continuously by the AI coding agent in accordan
 |---|---|
 | Current milestone | M02 — LLM Application Development |
 | Current phase | AI Engineering Foundations |
-| Status | Not Started |
+| Status | Learning |
 | Current version | v0.1 (learning summarizer) |
 | Last completed milestone | M01 — LLM Fundamentals |
-| Next milestone | M02 — LLM Application Development |
+| Next milestone | M03 — Function calling and operational integrations |
 | Overall completion | **14%** |
 | Known blockers | None identified |
 
 ### Current Objective
 
-M01 completed. Begin M02 when ready: reliable LLM application patterns (structured outputs, validation, persistence) — learn prerequisites first.
+M02 started: learn reliable LLM application patterns (provider APIs/SDKs → structured outputs → validation → app) before building v0.2 Structured Incident Analyzer.
 
 ### Overall Completion (source of truth)
 
@@ -50,7 +50,7 @@ Milestone weights are fixed and sum to **100%**. Credit a milestone’s full wei
 |---|---|---|---|---|
 | M00 | Repository and development environment | 5% | 5% | Completed |
 | M01 | LLM fundamentals | 9% | 14% | Completed |
-| M02 | LLM application development | 9% | 23% | Not Started |
+| M02 | LLM application development | 9% | 23% | Learning |
 | M03 | Function calling and operational integrations | 9% | 32% | Not Started |
 | M04 | Agentic AI and asynchronous investigations | 14% | 46% | Not Started |
 | M05 | Embeddings, vector search, and RAG | 14% | 60% | Not Started |
@@ -70,7 +70,7 @@ Weights roughly reflect roadmap effort (setup lighter; multi-week AI milestones 
 |---|---|---|---|
 | M00 | Repository and development environment | — | Completed |
 | M01 | LLM fundamentals | v0.1 | Completed |
-| M02 | LLM application development | v0.2 | Not Started |
+| M02 | LLM application development | v0.2 | Learning |
 | M03 | Function calling and operational integrations | v0.3 | Not Started |
 | M04 | Agentic AI and asynchronous investigations | v0.4 | Not Started |
 | M05 | Embeddings, vector search, and RAG | v0.5 | Not Started |
@@ -88,15 +88,15 @@ Refer to `docs/roadmap.md` for the prerequisites, development tasks, deliverable
 
 ### M02 — LLM Application Development
 
-**Status:** Not Started
+**Status:** Learning
 
 ### Learning Objectives (from roadmap)
 
-See `docs/roadmap.md` M02. Start with theoretical prerequisites when the next session begins.
+Integrate LLMs into reliable apps: structured outputs, validation, provider abstraction, then v0.2 Structured Incident Analyzer (FastAPI + Postgres + React).
 
 ### Next Action
 
-Open M02: read roadmap prerequisites, then begin concept teaching before implementation.
+Resume M02 concepts from 14: Request timeouts → Retry strategies → Model-provider errors → Token usage → Cost → Prompt versioning → Model provider abstraction (teach or self-study + Q&A gate).
 
 ## 5. Active Learning Tracker
 
@@ -112,30 +112,28 @@ Use the following learning statuses:
 
 | Concept | Status | Verification |
 |---|---|---|
-| Artificial intelligence (foundational) | Understood | Explained rules vs learning for IncidentLens |
-| Machine learning | Understood | Explained training vs inference |
-| Deep learning | Understood | Explained representation learning vs hand features |
-| Generative AI | Understood | Discriminative vs generative for v0.1 |
-| Foundation models | Understood | Explained cost/data reasons to use pretrained models |
-| Large language models | Understood | Described prompt+logs → API → response; noted non-guarantees |
-| Natural language processing | Understood | Summarization as understanding + generation |
-| Tokens and tokenization | Understood | Context limits + cost + signal-in-noise for large logs |
-| Embeddings (conceptual) | Understood | Tokens vs embedding vectors |
-| Neural networks (conceptual) | Understood | Parameters as learned weights (capacity), not vocabulary |
-| Transformers | Understood | Explained architecture role for LLMs |
-| Attention mechanism | Understood | Cannot attend to tokens not in the prompt |
-| Pretraining | Understood | Base model / expensive next-token learning |
-| Post-training | Understood | Instruction-tuning vs domain specialization via prompts |
-| Inference | Understood | API call; weights do not change |
-| Autoregressive text generation | Understood | Next token depends on prior tokens; errors compound |
-| Context windows | Understood | Input+output share window; cannot fill with logs alone |
-| Temperature and sampling | Understood | Higher temp → more varied outputs; low for steadier summaries |
-| Hallucinations | Understood | Confident but wrong; must not treat as verified fact |
-| Nondeterministic model outputs | Understood | Sampling yields different completions for same prompt |
-| Reasoning and non-reasoning models | Understood | Hard/sparse-log cases need more deliberate reasoning capacity |
-| Hosted and locally deployed models | Understood | Hosted = fast start; local = infra tradeoff / possible cost save |
-| Model API fundamentals | Understood | CLI sends request (prompt/logs); receives generated text (usage too) |
-| Token-based pricing | Understood | Cost ≈ input tokens + output tokens × model rates |
+| Model provider APIs and SDKs | Understood | Q&A 2026-12-12; clarified SDK vs app/cross-provider adapter |
+| System and user messages | Understood | Q&A 2026-12-12 — system=rules/persona/format; user=incident evidence |
+| Instruction hierarchy | Understood | Re-verified 2026-12-13 — system wins; untrusted evidence; prompt injection = override instructions |
+| Prompt engineering | Understood | Q&A 2026-12-12 — goals/constraints/shape; version for quality |
+| Zero-shot prompting | Understood | Q&A 2026-12-12 — 0 examples; system message still allowed; cheaper tokens |
+| Few-shot prompting | Understood | Q&A 2026-12-12 — examples cost tokens; prefer good exemplars; role placement clarified |
+| Prompt templates | Understood | Re-verified 2026-12-13 — fixed rules/shape + variable inputs; shareable; required slots |
+| Context engineering | Understood | Q&A 2026-12-13 — prompt=how; context=what/budget; filter+time-window tactics |
+| Structured model outputs | Understood | Re-verified 2026-12-13 — machine-usable; valid shape ≠ true facts; still need validation |
+| JSON Schema | Understood | Q&A gate 2026-12-13 — required/types/enums; additionalProperties false; linked to Pydantic extra=forbid |
+| Output validation | Understood | Q&A gate 2026-12-13 — re-validate shape; fail closed (error, no raw-as-success); retries noted |
+| Streaming responses | Understood | Q&A gate 2026-12-13 — progressive chunks; incomplete JSON hard to validate; v0.2 often wait-for-full |
+| API rate limits | Understood | Q&A gate 2026-12-13 — quotas; 429; backoff/queue/fail gracefully not hammer |
+| Request timeouts | Not Started | — |
+| Retry strategies | Not Started | — |
+| Model-provider errors | Not Started | — |
+| Token usage tracking | Not Started | — |
+| Cost calculation | Not Started | — |
+| Prompt versioning | Not Started | — |
+| Model provider abstraction | Not Started | — |
+
+M01 concept history is preserved under Completed Milestone History (M01).
 
 A concept should only be marked as understood when the developer can explain it or demonstrate its practical application.
 
@@ -260,6 +258,54 @@ Deferred work must not interrupt the current milestone unless a dependency or re
 ## 12. Development Session Log
 
 Maintain a concise chronological record of meaningful development sessions.
+
+### Session — 2026-12-12 (M02 resume: Concept 1 teach + check)
+
+**Date:** 2026-12-12
+
+**Milestone:** M02 — LLM Application Development
+
+**Session objective:** Resume M02; teach Concept 1 — Model provider APIs and SDKs; verify understanding before Concept 2.
+
+**Concepts learned / applied:** Concepts 1–13 Understood (through API rate limits) after teach + self-study Q&A gate on 2026-12-13. Remaining theory: timeouts, retries, provider errors, token usage, cost, prompt versioning, provider abstraction.
+
+**Practical exercises completed:** None yet.
+
+**Implementation completed:** None (learning only).
+
+**Files created or modified:** `docs/progress.md` (concepts 10–13 → Understood; next action updated).
+
+**Tests executed and verified results:** N/A (oral verification gate).
+
+**Architectural decisions:** None.
+
+**Remaining questions or blockers:** None.
+
+**Next development action:** Concept 14 — Request timeouts (teach or self-study + check).
+
+### Session — 2026-12-09 (M02 start: Concept 1)
+
+**Date:** 2026-12-09
+
+**Milestone:** M02 — LLM Application Development
+
+**Session objective:** Open M02; begin Concept 1 — Model provider APIs and SDKs.
+
+**Concepts learned / applied:** In progress — Model provider APIs and SDKs.
+
+**Practical exercises completed:** None yet.
+
+**Implementation completed:** None (learning only).
+
+**Files created or modified:** `docs/progress.md` (M02 → Learning; M02 concept tracker initialized).
+
+**Tests executed and verified results:** N/A
+
+**Architectural decisions:** None.
+
+**Remaining questions or blockers:** None.
+
+**Next development action:** Confirm Concept 1 understanding; then Concept 2 — System and user messages.
 
 ### Session — 2026-12-08 (M01 complete: learning log summarizer)
 
