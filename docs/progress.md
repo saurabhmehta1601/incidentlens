@@ -96,7 +96,7 @@ Integrate LLMs into reliable apps: structured outputs, validation, provider abst
 
 ### Next Action
 
-Resume M02 concepts from 14: Request timeouts → Retry strategies → Model-provider errors → Token usage → Cost → Prompt versioning → Model provider abstraction (teach or self-study + Q&A gate).
+Begin M02 learning exercises in `learning/`: (1) generate structured JSON, then validate with Pydantic.
 
 ## 5. Active Learning Tracker
 
@@ -125,13 +125,13 @@ Use the following learning statuses:
 | Output validation | Understood | Q&A gate 2026-12-13 — re-validate shape; fail closed (error, no raw-as-success); retries noted |
 | Streaming responses | Understood | Q&A gate 2026-12-13 — progressive chunks; incomplete JSON hard to validate; v0.2 often wait-for-full |
 | API rate limits | Understood | Q&A gate 2026-12-13 — quotas; 429; backoff/queue/fail gracefully not hammer |
-| Request timeouts | Not Started | — |
-| Retry strategies | Not Started | — |
-| Model-provider errors | Not Started | — |
-| Token usage tracking | Not Started | — |
-| Cost calculation | Not Started | — |
-| Prompt versioning | Not Started | — |
-| Model provider abstraction | Not Started | — |
+| Request timeouts | Understood | Q&A 2026-12-14 — client deadline; finite despite slow inference; fail partial + retry/ack |
+| Retry strategies | Understood | Q&A 2026-12-14 — retry 429/timeout with backoff; not 401/400; fail closed after max |
+| Model-provider errors | Understood | Q&A 2026-12-14 — taxonomy for retry; 500 vs 200+bad JSON layers |
+| Token usage tracking | Understood | Q&A 2026-12-14 — input+output; retries count; prefer usage_metadata over len//4 |
+| Cost calculation | Understood | Q&A 2026-12-14 — separate in/out rates; rates in config; sum retries |
+| Prompt versioning | Understood | Q&A 2026-12-14 — version to compare quality/cost; rollback; retain history |
+| Model provider abstraction | Understood | Q&A 2026-12-14 — adapter owns inference/usage/errors; FakeProvider for tests; swap providers |
 
 M01 concept history is preserved under Completed Milestone History (M01).
 
@@ -258,6 +258,30 @@ Deferred work must not interrupt the current milestone unless a dependency or re
 ## 12. Development Session Log
 
 Maintain a concise chronological record of meaningful development sessions.
+
+### Session — 2026-12-14 (M02 resume: Concept 14 timeouts)
+
+**Date:** 2026-12-14
+
+**Milestone:** M02 — LLM Application Development
+
+**Session objective:** Resume M02 theory at Concept 14 — Request timeouts.
+
+**Concepts learned / applied:** Concepts 1–20 Understood (M02 theoretical prerequisites complete).
+
+**Practical exercises completed:** None yet.
+
+**Implementation completed:** None (learning only).
+
+**Files created or modified:** `docs/progress.md` (Concept 20 → Understood; next action → learning exercises).
+
+**Tests executed and verified results:** N/A
+
+**Architectural decisions:** None.
+
+**Remaining questions or blockers:** None.
+
+**Next development action:** First M02 learning exercise — generate structured JSON (then Pydantic validation).
 
 ### Session — 2026-12-12 (M02 resume: Concept 1 teach + check)
 
