@@ -1,13 +1,25 @@
 """Exercise 1 — Generate structured JSON responses.
 
-Ask the model for JSON only. Print the raw string and check whether it parses.
-No Pydantic and no with_structured_output — those come in later exercises.
+Learning objective:
+    Get a local LLM to return machine-usable JSON with a fixed shape
+    (severity, description, status), not free-form prose. Understand that
+    json.loads only checks syntax — not schema correctness.
+
+In this file:
+    - Prompt the model for JSON only (no Pydantic, no with_structured_output)
+    - Print the raw string response
+    - Attempt json.loads and report PARSE OK / PARSE FAIL
+
+Out of scope:
+    - Schema validation (Exercise 2)
+    - Retries / abstain (Exercise 3)
 """
 
 from __future__ import annotations
 
 import json
 
+from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_ollama import ChatOllama
 
 BASE_URL = "http://localhost:11434"
@@ -47,8 +59,8 @@ def main() -> None:
 
     response = llm.invoke(
         [
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": f"Logs:\n{LOGS}"},
+            SystemMessage(content=SYSTEM_PROMPT),
+            HumanMessage(content=f"Logs:\n{LOGS}"),
         ]
     )
     content = response.content

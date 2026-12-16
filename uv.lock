@@ -51,12 +51,14 @@ source = { virtual = "learning/exercises/3-structured-response" }
 dependencies = [
     { name = "langchain" },
     { name = "langchain-ollama" },
+    { name = "pydantic" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "langchain", specifier = ">=1.5.2" },
     { name = "langchain-ollama", specifier = ">=1.2.0" },
+    { name = "pydantic", specifier = ">=2.14.4" },
 ]
 
 [[package]]

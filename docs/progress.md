@@ -96,7 +96,7 @@ Integrate LLMs into reliable apps: structured outputs, validation, provider abst
 
 ### Next Action
 
-Brief then build M02 Exercise 2 — Validate responses using Pydantic (driver mode).
+Brief then build M02 Exercise 3 — Handle invalid or incomplete model responses (driver mode).
 
 ## 5. Active Learning Tracker
 
@@ -154,7 +154,7 @@ Replace or extend this table when beginning a new milestone. Preserve previous l
 | Measure tokens; observe hallucinations / truncated context | M01 | Completed | `1-basic.py` (usage); `2-hallucinations.py` — abstain when missing; small `num_ctx` drops whole log message |
 | Learning-grade AI log summarizer CLI | M01 | Completed | `learning/exercises/2-log-summarizer/main.py` + fixture `log` |
 | Generate structured JSON responses | M02 | Completed | `learning/exercises/3-structured-response/1-generate-structured-json.py` — PARSE OK; keys severity/description/status |
-| Validate responses using Pydantic | M02 | Not Started | — |
+| Validate responses using Pydantic | M02 | Completed | `learning/exercises/3-structured-response/2-validate-with-pydantic.py` — happy path, fail-closed locals, ambiguous severity |
 | Handle invalid/incomplete model responses | M02 | Not Started | — |
 | Compare different prompt structures | M02 | Not Started | — |
 | Experiment with streaming | M02 | Not Started | — |
@@ -266,6 +266,30 @@ Deferred work must not interrupt the current milestone unless a dependency or re
 ## 12. Development Session Log
 
 Maintain a concise chronological record of meaningful development sessions.
+
+### Session — 2026-12-16 (M02 Exercise 2)
+
+**Date:** 2026-12-16
+
+**Milestone:** M02 — LLM Application Development
+
+**Session objective:** Build Exercise 2 — Pydantic validation; require learning-objective headers on exercise files.
+
+**Concepts learned / applied:** Schema validation vs `json.loads`; fail closed; validation ≠ grounding (ambiguous severity).
+
+**Practical exercises completed:** Validate responses using Pydantic.
+
+**Implementation completed:** `2-validate-with-pydantic.py`; exercise docstring standard; README objectives table.
+
+**Files created or modified:** `2-validate-with-pydantic.py`; `1-generate-structured-json.py` header; `README.md`; `collaboration.mdc`; `docs/progress.md`.
+
+**Tests executed and verified results:** Happy path → `Incident`; 4 local bad payloads fail closed; ambiguous "unknown" severity still accepted as `high`.
+
+**Architectural decisions:** Exercise scripts must lead with Learning objective / In this file / Out of scope.
+
+**Remaining questions or blockers:** None.
+
+**Next development action:** Brief + build Exercise 3 — Handle invalid/incomplete responses.
 
 ### Session — 2026-12-16 (M02 Exercise 1 rebuilt)
 

@@ -36,6 +36,17 @@ Before writing exercise code, present a short brief and wait for go:
 4. **Build plan** — files/modules/classes/functions to create and how they demonstrate the idea.
 5. Checkpoint: “Ready for me to build this?” → then implement, run, explain results → only then brief the next exercise.
 
+### Exercise file header (mandatory)
+
+Every learning exercise script must start with a module docstring that includes at least:
+
+- **Exercise name** (roadmap wording + number when applicable)
+- **Learning objective** — why this lab exists; what to remember on revisit
+- **In this file** — what the script demonstrates (1–3 bullets)
+- **Out of scope** — what later exercises cover (optional but preferred)
+
+Do not ship exercise code with only a vague one-line comment. The header is for the developer returning weeks later.
+
 Do not stall waiting for the developer to invent the next task. Propose the next action and ask only for a go / pause / clarify signal.
 
 ## What not to do in this mode
