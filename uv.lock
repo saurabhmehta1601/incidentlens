@@ -6,6 +6,7 @@ requires-python = ">=3.12"
 members = [
     "1-api-calling",
     "2-log-summarizer",
+    "3-structured-response",
     "incidentlens",
 ]
 
@@ -41,6 +42,21 @@ requires-dist = [
     { name = "langchain", specifier = ">=1.5.2" },
     { name = "langchain-ollama", specifier = ">=1.2.0" },
     { name = "rich", specifier = ">=15.0.0" },
+]
+
+[[package]]
+name = "3-structured-response"
+version = "0.1.0"
+source = { virtual = "learning/exercises/3-structured-response" }
+dependencies = [
+    { name = "langchain" },
+    { name = "langchain-ollama" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "langchain", specifier = ">=1.5.2" },
+    { name = "langchain-ollama", specifier = ">=1.2.0" },
 ]
 
 [[package]]

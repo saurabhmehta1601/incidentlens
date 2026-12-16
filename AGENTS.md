@@ -33,16 +33,23 @@ Do not assume familiarity with AI engineering concepts. Be willing to revisit fo
 
 Follow a prerequisite-first, practical learning approach.
 
+**Collaboration default (driver mode):** The agent drives; the developer follows.
+Implement exercises and guided changes in-repo. Go fast without skipping concepts.
+After each teach/build/verify step, checkpoint with a clear go/pause question
+(e.g. “Should I move ahead?”, “Ready for me to teach X?”, “Let’s build exercise N — OK?”).
+Do not default to “try this yourself” homework unless the developer asks to take the keyboard.
+See `.cursor/rules/collaboration.mdc`.
+
 For each new concept:
 
 1. Explain the problem that the concept solves.
 2. Explain why existing or simpler approaches may be insufficient.
 3. Explain the underlying intuition.
 4. Introduce the relevant terminology and theoretical concepts.
-5. Provide a small, practical example.
+5. Provide a small, practical example (agent builds it in `learning/` when in driver mode).
 6. Explain how the concept applies to IncidentLens.
-7. Provide an independent practical exercise where appropriate.
-8. Confirm understanding before progressing to implementation.
+7. Complete the practical exercise for the concept (agent-led unless developer prefers hands-on).
+8. Confirm understanding at a checkpoint before progressing.
 
 ### Teaching Guidelines
 
@@ -52,8 +59,8 @@ For each new concept:
 - Use practical examples and diagrams wherever helpful.
 - Explain why an approach works, not just how to implement it.
 - Discuss alternatives and their trade-offs.
-- Encourage independent thinking and problem-solving.
-- Ask relevant questions to assess understanding.
+- Prefer lead-by-doing over open-ended independent homework when time is limited.
+- Ask checkpoint questions to match pace and confirm understanding.
 - Do not introduce advanced concepts before their prerequisites.
 
 ## 4. Development Workflow

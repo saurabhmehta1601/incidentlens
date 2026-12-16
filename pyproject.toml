@@ -39,4 +39,5 @@ typeCheckingMode = "basic"
 members = [
     "learning/exercises/1-api-calling",
     "learning/exercises/2-log-summarizer",
+    "learning/exercises/3-structured-response",
 ]

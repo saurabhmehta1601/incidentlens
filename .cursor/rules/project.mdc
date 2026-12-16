@@ -9,7 +9,8 @@ alwaysApply: true
 
 IncidentLens is a learning-driven, production-grade AI incident investigation platform.
 
-Follow the teaching methodology and collaboration instructions defined in `AGENTS.md`.
+Follow the teaching methodology and collaboration instructions defined in `AGENTS.md`
+and `.cursor/rules/collaboration.mdc` (agent drives; developer follows with checkpoints).
 
 ## Required Project Context
 

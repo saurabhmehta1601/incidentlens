@@ -96,7 +96,7 @@ Integrate LLMs into reliable apps: structured outputs, validation, provider abst
 
 ### Next Action
 
-Begin M02 learning exercises in `learning/`: (1) generate structured JSON, then validate with Pydantic.
+Brief then build M02 Exercise 2 — Validate responses using Pydantic (driver mode).
 
 ## 5. Active Learning Tracker
 
@@ -153,6 +153,14 @@ Replace or extend this table when beginning a new milestone. Preserve previous l
 | Experiment with prompts and sampling | M01 | Completed | `learning/exercises/1-api-calling/2-hallucinations.py` — temp>0 varies across runs; temp=0 stable |
 | Measure tokens; observe hallucinations / truncated context | M01 | Completed | `1-basic.py` (usage); `2-hallucinations.py` — abstain when missing; small `num_ctx` drops whole log message |
 | Learning-grade AI log summarizer CLI | M01 | Completed | `learning/exercises/2-log-summarizer/main.py` + fixture `log` |
+| Generate structured JSON responses | M02 | Completed | `learning/exercises/3-structured-response/1-generate-structured-json.py` — PARSE OK; keys severity/description/status |
+| Validate responses using Pydantic | M02 | Not Started | — |
+| Handle invalid/incomplete model responses | M02 | Not Started | — |
+| Compare different prompt structures | M02 | Not Started | — |
+| Experiment with streaming | M02 | Not Started | — |
+| Simulate model API failures | M02 | Not Started | — |
+| Measure request latency and token consumption | M02 | Not Started | — |
+| Implement a small model provider wrapper | M02 | Not Started | — |
 
 For every practical exercise, record:
 
@@ -258,6 +266,54 @@ Deferred work must not interrupt the current milestone unless a dependency or re
 ## 12. Development Session Log
 
 Maintain a concise chronological record of meaningful development sessions.
+
+### Session — 2026-12-16 (M02 Exercise 1 rebuilt)
+
+**Date:** 2026-12-16
+
+**Milestone:** M02 — LLM Application Development
+
+**Session objective:** Confirm Ollama for labs; rebuild Exercise 1 after clearing prior exercise code; driver-mode briefing cadence.
+
+**Concepts learned / applied:** Structured JSON via prompt (no schema validator yet); `json.loads` = syntax only.
+
+**Practical exercises completed:** Generate structured JSON responses.
+
+**Implementation completed:** `learning/exercises/3-structured-response/1-generate-structured-json.py` + package `pyproject.toml`.
+
+**Files created or modified:** exercise package files; `.cursor/rules/collaboration.mdc` (exercise briefing cadence); `docs/progress.md`.
+
+**Tests executed and verified results:** Manual run → PARSE OK; keys `description`, `severity`, `status`; severity `high`, status `open`.
+
+**Architectural decisions:** Stay on local Ollama for M02 learning exercises.
+
+**Remaining questions or blockers:** None.
+
+**Next development action:** Brief + build Exercise 2 — Validate responses using Pydantic.
+
+### Session — 2026-12-16 (M02 driver mode + earlier exercise drafts)
+
+**Date:** 2026-12-16
+
+**Milestone:** M02 — LLM Application Development
+
+**Session objective:** Adopt agent-driver collaboration; earlier structured-output drafts (later cleared by developer).
+
+**Concepts learned / applied:** Driver mode; exercise briefing before build.
+
+**Practical exercises completed:** Superseded — developer removed prior exercise code; restarted from Exercise 1.
+
+**Implementation completed:** Collaboration rules; drafts removed.
+
+**Files created or modified:** `.cursor/rules/collaboration.mdc`; `AGENTS.md` / `project.mdc`.
+
+**Tests executed and verified results:** N/A for cleared drafts.
+
+**Architectural decisions:** Collaboration default = agent drives with checkpoints.
+
+**Remaining questions or blockers:** None.
+
+**Next development action:** Exercise 1 rebuild (completed in following session entry).
 
 ### Session — 2026-12-14 (M02 resume: Concept 14 timeouts)
 
